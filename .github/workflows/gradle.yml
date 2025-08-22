@@ -22,4 +22,10 @@ jobs:
     - name : Build with gradlew
       run : ./gradlew build
 
-    
+    - name : Build and Push Docker image
+      uses: mr-smithers-excellent/docker-build-push@v4
+      with:
+        image :  rattlesczck/demo-app
+        registry : docker.io
+        DOCKER_USERNAME: ${{ secrets.DOCKER_USERNAME }}
+        DOCKER_PASSWORD: ${{ secrets.DOCKER_PASSWORD }}
